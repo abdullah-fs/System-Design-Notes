@@ -616,3 +616,48 @@ Building a high-quality visualization system from scratch is complex. Therefore,
 - Compression, delta encoding, downsampling, and cold storage optimize the storage layer.
 - Alert managers evaluate rules, deduplicate alerts, and ensure reliable notification delivery.
 - Grafana is a popular off-the-shelf solution for metrics visualization.
+
+
+
+## Step 4: Wrap Up
+
+We have successfully designed a scalable **Metrics Monitoring and Alerting System** that collects, processes, stores, analyzes, and visualizes operational metrics.
+
+### Final Design Components
+
+1. **Metrics Sources:** Application servers, databases, and message queues generate operational metrics.
+
+2. **Metrics Collectors:** Collect metrics using pull or push models. Multiple collector instances are deployed to handle large-scale infrastructure.
+
+3. **Service Discovery:** ZooKeeper or etcd maintains service endpoints and collection configurations for pull-based metrics collection.
+
+4. **Kafka:** Acts as a reliable message queue between metrics collection and processing, preventing data loss during temporary database failures.
+
+5. **Stream Processing:** Apache Flink, Spark, or Storm processes incoming metrics and performs aggregation before storing them.
+
+6. **Time-Series Database:** InfluxDB or Prometheus stores metrics as time-series data and supports efficient querying and analysis.
+
+7. **Query Service:** Retrieves and aggregates metrics for visualization and alert evaluation. A caching layer can reduce database load.
+
+8. **Alerting System:** Evaluates predefined alert rules, filters and deduplicates alerts, and manages notification delivery.
+
+9. **Alert Store:** A key-value database such as Cassandra stores alert states and supports reliable notification handling.
+
+10. **Alert Consumers:** Consume alert events from Kafka and deliver notifications through email, SMS, PagerDuty, and webhooks.
+
+11. **Visualization System:** Grafana displays metrics and alerts through dashboards, graphs, and charts.
+
+### Key Design Decisions
+
+- Support both **Pull and Push** models for metrics collection.
+- Use **Consistent Hashing** to distribute collection responsibilities across collectors.
+- Use **Kafka** to decouple metrics collection from processing and improve reliability.
+- Use **Stream Processing** for aggregation when required.
+- Use specialized **Time-Series Databases** for efficient metrics storage and querying.
+- Apply compression, downsampling, and cold storage to optimize storage costs.
+- Use an alert manager with deduplication and retry mechanisms for reliable notifications.
+- Prefer **Grafana** instead of building a custom visualization system.
+
+### Conclusion
+
+The final architecture provides a scalable and reliable way to monitor large-scale infrastructure. It supports efficient metrics collection, reliable data transmission, optimized storage, fast querying, automated alerting, and real-time visualization.
