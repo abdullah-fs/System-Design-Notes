@@ -45,3 +45,55 @@ Design a distributed message queue that supports:
 - Distributed message processing
 
 These features allow consumers to read messages again and support more flexible processing workflows.
+
+
+
+## Step 1: Understand the Problem and Establish Design Scope
+
+### Basic Components
+
+- **Producer:** Sends messages to the message queue.
+- **Consumer:** Receives and processes messages from the queue.
+
+### Functional Requirements
+
+1. Producers can send messages to the queue.
+2. Consumers can consume messages once or repeatedly.
+3. Messages must be retained for two weeks.
+4. Historical messages can be truncated.
+5. Message size is usually a few KBs and text-based.
+6. Message ordering must be preserved.
+7. Delivery semantics must be configurable.
+
+### Message Delivery Semantics
+
+| Delivery Type | Description |
+|---|---|
+| At-most-once | A message is delivered zero or one time. It may be lost. |
+| At-least-once | A message is delivered one or more times. Duplicates are possible. |
+| Exactly-once | Message processing takes effect exactly once. |
+
+### Non-Functional Requirements
+
+- **High Throughput / Low Latency:** Support different performance requirements based on use cases.
+- **Scalability:** Handle a large number of producers, consumers, and sudden traffic surges.
+- **Persistence and Durability:** Store messages on disk and replicate them across nodes to prevent data loss.
+
+### Key Design Considerations
+
+- Support multiple producers and consumers.
+- Allow independent message consumption by different consumers.
+- Preserve message ordering.
+- Retain messages for two weeks.
+- Support configurable delivery guarantees.
+
+### Traditional Message Queue vs. Our System
+
+Traditional message queues generally delete messages after consumption and may not support repeated consumption or strict ordering.
+
+Our system will support:
+- Long-term message retention.
+- Repeated message consumption by different consumers.
+- Guaranteed message ordering.
+
+**Example:** Email Service and Analytics Service can independently consume the same order messages without interfering with each other.
