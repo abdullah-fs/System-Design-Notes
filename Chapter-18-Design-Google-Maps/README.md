@@ -153,3 +153,121 @@ This reduces memory usage and improves pathfinding performance.
 ## Key Takeaway
 
 Google Maps uses geographic coordinates, map projection, geohashing, map tiles, road graphs, and routing tiles to provide accurate and scalable navigation.
+
+
+
+## Step 2: Propose High-Level Design and Get Buy-In
+
+Google Maps has three main components:
+
+1. Location Service
+2. Navigation Service
+3. Map Rendering Service
+
+---
+
+### 1. Location Service
+
+The Location Service receives and stores users' location updates.
+
+- Clients send location updates every `t` seconds.
+- Multiple updates can be batched into a single request.
+- Cassandra can store heavy location writes.
+- Kafka processes location streams for further analysis.
+
+Location data can help improve ETA, detect traffic, identify closed roads, and analyze user behavior.
+
+**Example:** A user is driving and the mobile app collects GPS coordinates. Instead of sending every update separately, the client batches several updates and sends them together.
+
+**API Example:**
+
+```http
+POST /v1/locations
+```
+
+Request contains an array of latitude, longitude, and timestamp values.
+
+---
+
+### 2. Navigation Service
+
+The Navigation Service finds a suitable route between an origin and a destination.
+
+- Receives origin and destination.
+- Uses road graphs and routing tiles to calculate a route.
+- Returns distance, duration, route path, and navigation instructions.
+
+The route should be accurate and calculated within a reasonable time.
+
+**Example:** A user wants to travel from Peshawar to Islamabad. The service returns a suitable route, estimated travel time, distance, and directions.
+
+**API Example:**
+
+```http
+GET /v1/nav?origin=Peshawar&destination=Islamabad
+```
+
+**ETA:** Estimated Time of Arrival — the expected time to reach the destination.
+
+Note: Live traffic updates and rerouting are not included in this initial design.
+
+---
+
+### 3. Map Rendering Service
+
+The Map Rendering Service provides map tiles to the client based on location and zoom level.
+
+- The client downloads only the required tiles.
+- New tiles are fetched when the user zooms or moves to another area.
+- The entire map is not stored on the client because it requires petabytes of storage.
+
+**Example:** When a user views Peshawar, the client downloads tiles for Peshawar. While traveling toward Islamabad, it fetches new tiles for the upcoming areas.
+
+---
+
+### 4. Static Map Tiles and CDN
+
+Generating map tiles dynamically for every request puts heavy load on servers.
+
+Instead, map tiles can be generated in advance, stored as static files, and served through a CDN.
+
+- Tiles are identified using tile IDs or geographic information.
+- CDN stores and delivers static map tiles.
+- Users receive tiles from nearby CDN servers, reducing latency.
+
+**Example:** A user in Pakistan requests a map tile. A nearby CDN server can deliver the tile instead of sending every request to a central server.
+
+---
+
+### 5. Map Tile URL Calculation
+
+There are two approaches:
+
+**Client-side calculation**
+- Client calculates tile IDs and URLs itself.
+- Avoids an additional API request.
+- Changing the calculation logic later may require client updates.
+
+**Server-side calculation**
+- Client sends location and zoom level to an API.
+- Server calculates and returns tile URLs.
+- Easier to update tile calculation logic, but requires an additional API request.
+
+**Example:** When a user zooms into a map, the client calculates the required tile URLs or asks the server to provide them.
+
+---
+
+## High-Level Design Summary
+
+| Component | Responsibility |
+|---|---|
+| Location Service | Receive and store location updates |
+| Navigation Service | Calculate routes and ETA |
+| Map Rendering Service | Deliver map tiles |
+| Cassandra | Store heavy location writes |
+| Kafka | Process location streams |
+| CDN | Deliver static map tiles quickly |
+
+## Key Takeaway
+
+Google Maps uses location services to collect GPS data, navigation services to calculate routes, and map rendering services to deliver map tiles efficiently. Cassandra, Kafka, and CDN help handle large-scale traffic and data.
