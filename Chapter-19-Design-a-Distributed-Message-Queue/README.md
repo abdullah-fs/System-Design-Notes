@@ -750,3 +750,48 @@ Delayed messaging allows messages to become available after a specified time.
 - **Partition Management:** Helps scale message storage and processing.
 - **Delivery Semantics:** Define at-most-once, at-least-once, and exactly-once processing guarantees.
 - **Advanced Features:** Filtering and scheduled messages support more flexible messaging workflows.
+
+
+
+## Step 4: Wrap Up
+
+In this chapter, we designed a **Distributed Message Queue** that supports high throughput, low latency, message ordering, durability, and multiple consumer groups.
+
+### Additional Talking Points
+
+#### 1. Protocol of Communication
+
+A communication protocol defines how producers, message queue brokers, and consumers exchange messages.
+
+Important considerations:
+- Support different use cases and high data volumes.
+- Ensure reliable communication between components.
+- Verify message integrity to detect corrupted messages.
+
+Popular protocols include:
+- **AMQP (Advanced Message Queuing Protocol):** A messaging protocol commonly used by systems such as RabbitMQ.
+- **Kafka Protocol:** A protocol designed for communication with Apache Kafka brokers.
+
+#### 2. Retry Consumption
+
+Sometimes a consumer cannot process a message immediately because of temporary failures or unavailable services.
+
+A common solution is to send the failed message to a dedicated **Retry Topic**.
+
+- The retry topic temporarily stores messages that need another processing attempt.
+- Consumers can retrieve these messages later and retry processing.
+- Retry limits and delays can prevent endless processing attempts.
+
+#### 3. Historical Data Archive
+
+Message queues may retain messages for a limited period, such as two weeks. However, some applications need to preserve historical messages for longer periods.
+
+Old messages can be archived in high-capacity storage systems, such as:
+- **HDFS (Hadoop Distributed File System)**
+- **Amazon S3 (Object Storage)**
+
+This approach reduces the storage burden on message queue brokers while keeping historical data available for future analysis or recovery.
+
+### Final Takeaway
+
+A distributed message queue provides reliable and scalable communication between producers and consumers. Features such as replication, consumer groups, delivery semantics, retry topics, and historical data archiving help build a robust messaging system.
