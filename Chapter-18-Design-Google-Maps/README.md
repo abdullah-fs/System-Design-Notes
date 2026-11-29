@@ -271,3 +271,45 @@ There are two approaches:
 ## Key Takeaway
 
 Google Maps uses location services to collect GPS data, navigation services to calculate routes, and map rendering services to deliver map tiles efficiently. Cassandra, Kafka, and CDN help handle large-scale traffic and data.
+
+
+
+## Step 4: Wrap Up
+
+We have designed a scalable version of Google Maps that supports location updates, navigation, ETA, and map rendering.
+
+### Final Design Components
+
+- **Location Service:** Receives and stores user GPS updates.
+- **Navigation Service:** Calculates routes between origin and destination.
+- **Map Rendering Service:** Delivers map tiles based on location and zoom level.
+- **Cassandra:** Stores large volumes of user location updates.
+- **Kafka:** Streams location data to other services for processing.
+- **Redis:** Provides fast address and coordinate lookups.
+- **S3 Object Storage:** Stores graph-based routing tiles.
+- **CDN:** Delivers static map tiles with low latency.
+- **WebSocket:** Supports real-time route and traffic updates.
+
+### Additional Feature: Multi-stop Navigation
+
+Multi-stop navigation allows users to visit multiple destinations in a single trip.
+
+The system can calculate an optimal order for visiting these locations to reduce travel time or distance.
+
+**Example:** An Uber driver needs to pick up five passengers from different locations. Multi-stop navigation can determine an efficient route to visit all pickup points.
+
+### Enterprise Use Cases
+
+Multi-stop navigation can be offered to enterprise customers such as:
+
+- Uber
+- Lyft
+- Delivery and logistics companies
+
+These companies can use it to optimize routes for drivers and delivery vehicles.
+
+### Key Takeaway
+
+Google Maps combines location services, navigation, map rendering, storage systems, and real-time communication to provide accurate and scalable navigation.
+
+Multi-stop navigation is an additional feature that can create business value for enterprise customers by optimizing routes across multiple destinations.
