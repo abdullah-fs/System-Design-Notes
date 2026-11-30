@@ -1,37 +1,55 @@
 # System Design
 
-A structured learning journey to understand System Design concepts, architectural patterns, scalability, and distributed systems.
+This repository contains my notes and learnings from a System Design course.
 
-## About This Repository
+The goal is to understand how scalable, reliable, and high-performance systems are designed in real-world applications.
 
-This repository contains my chapter-wise System Design learning notes, important concepts, practical examples, and key takeaways.
+## What I'm Learning
 
-The goal is to build a strong understanding of how to design scalable, reliable, and efficient software systems.
+- Scalability
+- Load Balancing
+- Caching
+- Database Replication
+- Sharding
+- Consistent Hashing
+- Rate Limiting
+- Distributed Systems
+- Message Queues
+- Event-Driven Architecture
+- System Design Patterns
+- High Availability
+- Fault Tolerance
 
-## Learning Roadmap
+## Course Chapters
 
-| Chapter | Topics |
-|---|---|
-| Chapter 01 | Scaling |
-| Chapter 02 | Back-of-the-Envelope Estimation |
+This repository includes system design notes and examples for different real-world systems, such as:
 
-## Repository Structure
+- URL Shortener
+- Rate Limiter
+- Web Crawler
+- Notification System
+- News Feed System
+- Chat System
+- Search Autocomplete
+- Payment System
+- Digital Wallet
+- Stock Exchange
 
-Each chapter has its own folder containing a `README.md` file with organized notes and explanations.
+Each chapter contains concepts, architecture, design decisions, and practical examples.
 
-## Learning Goals
+## Learning Approach
 
-- Understand System Design fundamentals.
-- Learn scalability and performance concepts.
-- Understand distributed systems.
-- Explore real-world system architectures.
-- Improve problem-solving and design skills.
+I focus on understanding:
 
-## Progress
+- How systems work
+- Why specific design decisions are made
+- How systems handle large traffic
+- How to improve performance and reliability
 
-- [x] Chapter 01 – Scaling
-- [x] Chapter 02 – Back-of-the-Envelope Estimation
+## Goal
+
+To build a strong foundation in System Design and apply these concepts while developing scalable backend applications.
 
 ---
 
-**Learning in Progress 🚀**
+**Learning in progress 🚀**
